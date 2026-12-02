@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>学生目標管理システム｜日本電子専門学校 Webデザイン科</title>
+<meta name="description" content="日本電子専門学校Webデザイン科の学生が、これまでの目標や努力を振り返り、自分の歩みを実感するための学生目標管理システムです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="学生目標管理システム">
+<meta property="og:title" content="学生目標管理システム｜日本電子専門学校 Webデザイン科">
+<meta property="og:description" content="目標や努力を記録して、自分の歩みを振り返ろう。Webデザイン科の学生専用ページです。">
+<meta property="og:locale" content="ja_JP">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/auth.css">
+<script>/* a saved login on this device → keep the login page hidden while we jump to マイページ (no flash) */try{var k="sb-pflkpymnidtheiqrwlcv-auth-token";if(localStorage.getItem(k)||sessionStorage.getItem(k))document.documentElement.classList.add("booting")}catch(e){}</script>
+</head>
+<body class="auth">
+<div class="boot" role="status"><span aria-hidden="true"></span></div>
+
+<header class="nav">
+  <a class="nav-school" href="/"><small>日本電子専門学校Webデザイン科</small><b>学生目標管理システム</b></a>
+  <a class="nav-mark" href="/" aria-label="克ち進む"><b>克<i>×</i>進</b><small>かちすすむ</small></a>
+</header>
+
+<div class="bg" aria-hidden="true">
+  <div class="glow"><span></span><span></span><span></span></div>
+</div>
+
+<main class="auth-main" id="loginView" hidden>
+  <form class="glass" id="loginForm" novalidate>
+    <h1 class="card-head">学生ログイン</h1>
+    <p class="error" id="loginError" hidden></p>
+    <label class="field"><span>メールアドレス</span><input id="email" type="email" autocomplete="username" placeholder="例）25aw0000@jec.ac.jp" required></label>
+    <label class="field"><span>パスワード</span><input id="password" type="password" autocomplete="current-password" required></label>
+    <label class="keep"><input type="checkbox" id="keep" checked><span>ログイン状態を保持する</span></label>
+    <button class="btn wide" id="loginBtn">ログイン</button>
+  </form>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/supabase.js"></script>
+<script src="/assets/mobile.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>

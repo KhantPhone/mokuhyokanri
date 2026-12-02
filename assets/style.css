@@ -1,0 +1,57 @@
+/* plain for now — the real design comes later */
+:root {
+  --bg: #F2F3F5; --card: #FFFFFF; --ink: #1F2328; --sub: #6B7280; --line: #D9DCE1;
+  --main: #3B82F6; --main-d: #2563EB; --warn: #DC2626; --ok: #16A34A;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: 'TsukuNewsMinPr6-LB', 'FOT-TsukuNewsMin Pr6 LB', 'FOT-筑紫ニューズミン Pr6 LB', 'Noto Serif JP', 'Hiragino Mincho ProN', serif; font-size: 15px; line-height: 1.6; }
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+
+/* ---------- login (missing-data box on マイページ) ---------- */
+.login { max-width: 440px; margin: 10vh auto 0; padding: 0 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 28px 24px; }
+.field { display: block; margin-bottom: 16px; }
+.field span { display: block; margin-bottom: 6px; font-weight: 700; font-size: 14px; }
+.field input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.field input:focus { outline: 2px solid var(--main); outline-offset: -1px; border-color: var(--main); }
+.btn { display: inline-block; padding: 10px 18px; border: 0; border-radius: 6px; background: var(--main); color: #fff; font-weight: 700; cursor: pointer; }
+.btn:hover { background: var(--main-d); }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn.wide { width: 100%; }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { background: #F7F8FA; }
+.error { margin: 0 0 14px; padding: 10px 12px; border-radius: 6px; background: #FEF2F2; color: var(--warn); font-size: 14px; }
+
+/* ---------- dashboard ---------- */
+.top { display: flex; align-items: center; gap: 16px; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+.top h1 { margin: 0; font-size: 18px; flex: 1; }
+.top .who { color: var(--ink); font-size: 17px; font-weight: 500; letter-spacing: .04em; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px 60px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.filter { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; font-weight: 700; font-size: 14px; }
+.filter b { margin-left: 4px; color: var(--sub); font-weight: 700; }
+.filter[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.filter[aria-pressed="true"] b { color: #fff; }
+.summary { margin: 0 0 12px; color: var(--sub); font-size: 14px; }
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+th { background: #F7F8FA; font-size: 13px; color: var(--sub); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.tag.no { background: #FEF2F2; color: var(--warn); }
+.tag.yes { background: #F0FDF4; color: var(--ok); }
+.empty { padding: 40px; text-align: center; color: var(--sub); }
+
+/* ---------- マイページ ---------- */
+.wrap.narrow { max-width: 720px; }
+.hello { margin: 0 0 20px; font-size: 20px; }
+.wrap .card { margin-bottom: 20px; }
+.card-title { margin: 0 0 16px; font-size: 16px; }
+.profile { display: grid; grid-template-columns: 8em 1fr; gap: 10px 16px; margin: 0; }
+.profile dt { color: var(--sub); font-size: 14px; }
+.profile dd { margin: 0; font-weight: 700; word-break: break-all; }
+.soon p { margin: 0; color: var(--sub); }

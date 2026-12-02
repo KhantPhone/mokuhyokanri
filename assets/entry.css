@@ -1,0 +1,135 @@
+/* 入力: the three tabs page, and the question pages (the マイページ's soft cards, questions with their notes under them). Phones first. */
+.entry { max-width: none; }                     /* the form uses the whole width (the page padding stays) */
+.entry-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.entry-head .page-title { margin: 0; }
+
+/* ---------- the three tabs (/students/entry/): full width, big enough to tap ---------- */
+.tabs { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.tab {
+  display: flex; align-items: center; gap: 18px; padding: 24px 26px; border-radius: 24px;
+  background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 14px 40px rgba(40, 100, 120, .07); color: var(--a-ink); text-decoration: none;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  -webkit-tap-highlight-color: transparent; transition: transform .15s, box-shadow .2s, background-color .2s;
+}
+.tab-num {
+  width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: #fff; color: var(--a-sub); font-size: 19px; font-weight: 700; box-shadow: 0 3px 10px rgba(40, 100, 120, .08);
+}
+.tab-num svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.tab-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.tab-title { font-size: 19px; font-weight: 700; letter-spacing: .06em; line-height: 1.4; }
+.tab-count { font-size: 13px; color: var(--a-sub); letter-spacing: .04em; }
+.tab-status { flex: none; padding: 4px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .04em; background: rgba(42, 52, 57, .06); color: var(--a-sub); }
+.tab-chev { flex: none; width: 22px; height: 22px; color: var(--teal); }
+.tab-chev svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; display: block; }
+/* the one to do now */
+.tab.open { background: #fff; box-shadow: 0 18px 44px rgba(40, 100, 120, .13); }
+.tab.open .tab-num { background: var(--grad); color: #fff; box-shadow: 0 8px 20px rgba(90, 190, 216, .35); }
+.tab.open .tab-status { background: rgba(240, 160, 140, .16); color: #C46F5B; }
+.tab.open:hover { box-shadow: 0 22px 50px rgba(40, 100, 120, .17); }
+.tab.open:active { transform: scale(.985); }
+.tab.open:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(63, 182, 191, .25), 0 18px 44px rgba(40, 100, 120, .13); }
+/* sent: locked, with a check */
+.tab.sent .tab-num { background: rgba(79, 209, 176, .18); color: #2E8F77; box-shadow: none; }
+.tab.sent .tab-status { background: rgba(79, 209, 176, .16); color: #2E8F77; }
+/* not yet: can't be opened before the page above it is sent */
+.tab.locked { opacity: .5; }
+
+/* all three sent */
+/* all three sent: only this card (the tabs are hidden) */
+.done { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 56px 26px; text-align: center; }
+.done h2 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: .08em; line-height: 1.5; }
+.done .btn-grad { text-decoration: none; padding: 13px 34px; font-size: 15px; }
+
+/* ---------- the form ---------- */
+.entry-form { padding: 28px 28px 30px; }
+.form-title { margin: 0 0 10px; font-size: 21px; font-weight: 700; letter-spacing: .06em; }
+.form-lead { margin: 0 0 8px; font-size: 14px; line-height: 1.9; color: var(--a-sub); }
+.q { padding: 22px 0 6px; border-top: 1px solid rgba(42, 52, 57, .07); margin-top: 18px; }
+.q-label { display: block; font-size: 16px; font-weight: 700; line-height: 1.7; letter-spacing: .02em; }
+.req { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(240, 160, 140, .16); color: #C46F5B; font-size: 11px; font-weight: 700; vertical-align: 2px; }
+.q-note { margin: 6px 0 10px; font-size: 13px; line-height: 1.8; color: var(--a-sub); white-space: pre-line; }
+.q input[type="text"], .q textarea {
+  width: 100%; padding: 13px 15px; border: 1px solid #DCE7EA; border-radius: 14px; background: rgba(255, 255, 255, .9);
+  font: inherit; font-size: 16px; line-height: 1.8; color: var(--a-ink); transition: border-color .2s, box-shadow .2s;
+}
+.q textarea { resize: vertical; min-height: 130px; }
+.q input::placeholder, .q textarea::placeholder { color: #A9B8BD; }
+.q input:focus, .q textarea:focus { outline: none; background: #fff; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(63, 182, 191, .14); }
+.q-count { margin: 6px 2px 0; text-align: right; font-size: 12px; color: var(--a-sub); }
+.q-err { display: none; margin: 6px 2px 0; font-size: 13px; color: #C46F5B; }
+.q.bad .q-err { display: block; }
+.entry-form > .error { margin: 22px 0 0; }
+.send-btn { width: 100%; justify-content: center; margin-top: 26px; padding: 14px 20px; font-size: 16px; letter-spacing: .14em; }
+.send-btn:disabled { opacity: .7; cursor: progress; }
+
+/* ---------- KV upload ---------- */
+.kv-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.kv-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; cursor: pointer;
+  background: #fff; border: 1px dashed rgba(63, 182, 191, .6); color: #2E8F9A; font-size: 15px; letter-spacing: .04em;
+}
+.kv-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kv-pick input:focus-visible + .kv-btn { box-shadow: 0 0 0 4px rgba(63, 182, 191, .18); }
+.kv-preview { margin-top: 14px; }
+.kv-preview img { display: block; width: 100%; max-width: 520px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: rgba(42, 52, 57, .05); box-shadow: 0 10px 26px rgba(40, 100, 120, .1); }
+.kv-name { margin: 8px 2px 0; font-size: 13px; color: var(--a-sub); word-break: break-all; }
+.kv-warn { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(245, 188, 60, .14); color: #8A6A1C; font-size: 13px; line-height: 1.7; }
+.kv-bad { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(254, 242, 242, .95); color: var(--warn); font-size: 13px; }
+.kv-progress { position: relative; margin-top: 12px; height: 22px; border-radius: 999px; background: rgba(42, 52, 57, .07); overflow: hidden; }
+.kv-progress i { display: block; height: 100%; width: 0; background: var(--grad); transition: width .2s; }
+.kv-progress span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: var(--a-ink); }
+
+/* ---------- the check mark ---------- */
+.done-mark { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: var(--grad); color: #fff; box-shadow: 0 12px 28px rgba(90, 190, 216, .35); }
+.done-mark svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 820px) {
+  .tabs { gap: 12px; }
+  .tab { gap: 14px; padding: 20px 18px; border-radius: 20px; }
+  .tab-num { width: 42px; height: 42px; font-size: 17px; }
+  .tab-title { font-size: 17px; }
+  .tab-status { padding: 3px 11px; font-size: 12px; }
+  .tab-chev { width: 18px; height: 18px; }
+  .done { padding: 44px 18px; gap: 18px; }
+  .done h2 { font-size: 18px; }
+  .entry-form { padding: 22px 18px 24px; }
+  .form-title { font-size: 19px; }
+  .q-label { font-size: 15px; }
+}
+
+/* ---------- radio question (職種): pick one, その他 opens a text box ---------- */
+.choices { display: grid; gap: 10px; margin-top: 4px; }
+.choice {
+  display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 14px; cursor: pointer;
+  border: 1px solid #DCE7EA; background: rgba(255, 255, 255, .9); font-size: 16px; line-height: 1.5; color: var(--a-ink);
+  -webkit-tap-highlight-color: transparent; transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.choice input {
+  -webkit-appearance: none; appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border-radius: 50%;
+  border: 2px solid #BFD0D5; background: #fff; display: grid; place-items: center; cursor: pointer; transition: border-color .2s;
+}
+.choice input::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--grad); transform: scale(0); transition: transform .15s; }
+.choice input:checked { border-color: var(--teal); }
+.choice input:checked::after { transform: scale(1); }
+.choice:has(input:checked) { border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(63, 182, 191, .12); }
+.choice input:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(63, 182, 191, .2); }
+.choice:hover { border-color: rgba(63, 182, 191, .55); }
+.choice-other { display: grid; gap: 8px; }
+.q .other-input { margin-left: 0; }
+@media (max-width: 820px) { .choice { font-size: 15px; padding: 12px 14px; } }
+
+/* 職種 radios, in the site's style: soft glass rows like the 入力 tabs; picked = white card with a soft shadow
+   and the button's mint → blue filling the circle with a white dot (like 「ログイン状態を保持する」) */
+.choice {
+  border: 1px solid rgba(255, 255, 255, .95); background: rgba(255, 255, 255, .6); border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(40, 100, 120, .05); letter-spacing: .04em;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.choice:hover { border-color: rgba(255, 255, 255, .95); background: rgba(255, 255, 255, .85); }
+.choice input { width: 20px; height: 20px; border: 1px solid #DCE7EA; background: rgba(255, 255, 255, .88); transition: background-color .2s, border-color .2s; }
+.choice input::after { width: 7px; height: 7px; background: #fff; }
+.choice input:checked { background: var(--grad) border-box no-repeat; border-color: transparent; }
+.choice:has(input:checked) { border-color: rgba(255, 255, 255, .95); background: #fff; box-shadow: 0 14px 34px rgba(40, 100, 120, .12); font-weight: 700; }
+.choice input:focus-visible { box-shadow: 0 0 0 4px rgba(63, 182, 191, .14); }

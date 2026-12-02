@@ -1,0 +1,5 @@
+{
+  "name": "mokuhyo-kanri-scripts",
+  "private": true,
+  "dependencies": { "xlsx": "0.18.5" }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja" class="booting">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>2. 作品について｜入力｜学生目標管理システム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/auth.css">
+<link rel="stylesheet" href="/assets/dash.css">
+<link rel="stylesheet" href="/assets/mypage.css">
+<link rel="stylesheet" href="/assets/entry.css">
+</head>
+<body class="dashb" data-page="2">
+<div class="boot" role="status"><span aria-hidden="true"></span></div>
+
+<div class="bg" aria-hidden="true">
+  <div class="glow"><span></span><span></span><span></span></div>
+</div>
+
+<div id="pageView" class="dash" hidden>
+
+  <!-- sidebar (a slide-in menu on phones) -->
+  <aside class="side" id="side">
+    <nav class="side-nav" aria-label="メニュー">
+      <a href="/students/">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>ホーム
+      </a>
+      <a href="/students/entry/" class="on">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span>入力
+      </a>
+      <a href="/students/review/">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>振り返り
+      </a>
+    </nav>
+    <button class="side-out" id="logoutBtn">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M10 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/></svg></span>ログアウト
+    </button>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- phones: the top navbar (title + menu) -->
+  <header class="m-nav">
+    <div class="m-brand"><small>日本電子専門学校Webデザイン科</small><b>学生目標管理システム</b></div>
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-controls="side" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <main class="dash-main mypage entry" id="top">
+    <header class="entry-head">
+      <h1 class="page-title">入力</h1>
+    </header>
+
+    <form class="soft-card entry-form" id="entryForm" novalidate>
+      <h2 class="form-title" id="formTitle"></h2>
+      <p class="form-lead" id="formLead"></p>
+      <div id="fields"></div>
+      <p class="error" id="formError" hidden></p>
+      <button class="btn-grad send-btn" id="sendBtn">送信</button>
+    </form>
+  </main>
+</div>
+
+<main class="login" id="missingView" hidden>
+  <div class="card">
+    <p class="error">学生データが見つかりませんでした。管理者に連絡してください。</p>
+    <button class="btn wide" id="missingLogout">ログアウト</button>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/supabase.js"></script>
+<script src="/assets/confirm.js"></script>
+<script src="/assets/questions.js"></script>
+<script src="/students/entry/script.js"></script>
+</body>
+</html>

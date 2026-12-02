@@ -1,0 +1,174 @@
+/* Login pages (student + admin): a soft mint → sky theme.
+   Off-white with a gentle colour wash at the bottom, a light navbar, and one frosted login card in the middle.
+   Font: 筑紫ニューズミン Pr6 LB (loads once a web licence/kit is added); until then the soft Noto Serif JP. */
+:root {
+  --a-bg: #F5F8F8;
+  --a-ink: #2A3439;
+  --a-sub: #76878D;
+  --teal: #3FB6BF;
+  --grad: linear-gradient(100deg, #5CCFB4 0%, #5ABED8 50%, #6AA9E6 100%);
+  --mincho: 'TsukuNewsMinPr6-LB', 'FOT-TsukuNewsMin Pr6 LB', 'FOT-筑紫ニューズミン Pr6 LB', 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+}
+/* exactly one screen tall, nothing scrolls: navbar on top, the card centred in the rest */
+html:has(body.auth) { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body.auth {
+  height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none;
+  display: flex; flex-direction: column;
+  background: var(--a-bg); color: var(--a-ink);
+  font-family: var(--mincho); font-weight: 400;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+body.auth input, body.auth button { font-family: var(--mincho); }
+
+/* ---------- navbar ---------- */
+.nav {
+  position: relative; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  /* phones: clear of the notch / rounded corners */
+  padding: calc(18px + env(safe-area-inset-top)) max(clamp(16px, 4vw, 48px), env(safe-area-inset-right)) 18px max(clamp(16px, 4vw, 48px), env(safe-area-inset-left));
+  background: rgba(255, 255, 255, .5);
+  border-bottom: 1px solid rgba(42, 52, 57, .06);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.nav-school { display: flex; flex-direction: column; line-height: 1.5; min-width: 0; }
+/* the title and the mark are links back to (= reload) the page */
+a.nav-school, a.nav-mark { color: inherit; text-decoration: none; cursor: pointer; }
+.nav-school small { font-size: 12px; color: var(--a-sub); letter-spacing: .06em; }
+.nav-school b { font-size: 16px; font-weight: 700; letter-spacing: .1em; }
+/* the mark: 克 × 進 in bold, かちすすむ spread out underneath (the one place that is bold) */
+.nav-mark { flex: none; display: flex; flex-direction: column; align-items: center; line-height: 1; color: #1E2427; }
+.nav-mark b { font-family: var(--mincho); font-weight: 700; font-size: 26px; letter-spacing: .1em; margin-right: -.1em; }
+.nav-mark b i { font-style: normal; display: inline-block; margin: 0 .35em; font-size: .8em; vertical-align: .06em; }
+.nav-mark small { margin-top: 7px; font-family: var(--mincho); font-size: 11px; letter-spacing: .62em; margin-right: -.62em; color: #3A4448; }
+
+/* ---------- background: a soft colour wash at the bottom ---------- */
+.bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.glow {
+  position: absolute; left: -10%; right: -10%; bottom: -14%; height: 62%;
+  filter: blur(60px); opacity: .75;
+  -webkit-mask-image: linear-gradient(0deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(0deg, #000 45%, transparent 100%);
+}
+.glow span { position: absolute; border-radius: 50%; }
+.glow span:nth-child(1) { left: 4%;  bottom: -4%;  width: 52%; height: 100%; background: radial-gradient(closest-side, #7FDCC4, rgba(127, 220, 196, 0)); animation: drift1 24s ease-in-out infinite; }
+.glow span:nth-child(2) { left: 34%; bottom: -10%; width: 50%; height: 110%; background: radial-gradient(closest-side, #7CC2EA, rgba(124, 194, 234, 0)); animation: drift2 28s ease-in-out infinite; }
+.glow span:nth-child(3) { right: 0;  bottom: 0;    width: 42%; height: 90%;  background: radial-gradient(closest-side, #A8D8F5, rgba(168, 216, 245, 0)); animation: drift3 32s ease-in-out infinite; }
+@keyframes drift1 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8%, -6%) scale(1.08); } }
+@keyframes drift2 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-10%, -4%) scale(.94); } }
+@keyframes drift3 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-6%, -8%) scale(1.1); } }
+
+/* ---------- the login card, centred ---------- */
+.nav { flex: none; }
+body.auth > #loginView:not([hidden]) { display: flex; flex-direction: column; flex: 1; min-height: 0; }   /* admin page wrapper */
+.auth-main {
+  position: relative; z-index: 2;
+  flex: 1; min-height: 0;
+  display: flex; justify-content: center; align-items: center;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+}
+.auth-main[hidden] { display: none; }
+.glass {
+  width: 100%; max-width: 420px;
+  background: rgba(255, 255, 255, .66);
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(40, 100, 120, .10), inset 0 1px 0 #fff;
+  -webkit-backdrop-filter: blur(20px) saturate(1.15); backdrop-filter: blur(20px) saturate(1.15);
+  padding: clamp(44px, 6vw, 56px) clamp(24px, 3.4vw, 40px);     /* roomier top and bottom */
+}
+.glass .card-head { margin: 0 0 26px; font-size: 28px; font-weight: 700; letter-spacing: .12em; text-align: center; }
+.glass .field span { font-size: 13px; font-weight: 400; color: var(--a-sub); letter-spacing: .06em; }
+.glass .field input {
+  padding: 13px 14px; border: 1px solid #DCE7EA; border-radius: 12px; background: rgba(255, 255, 255, .88);
+  font-size: 16px;                                             /* 16px: iPhone doesn't zoom in on tap */
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.glass .field input::placeholder { color: #AEBCC1; }
+.glass .field input:focus { outline: none; background: #fff; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(63, 182, 191, .14); }
+
+/* show / hide password (assets/mobile.js) */
+.pw { position: relative; display: block; }
+.glass .pw input { padding-right: 52px; }
+.eye {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: none; color: #93A4AA; cursor: pointer;
+  transition: color .2s, background-color .2s;
+}
+.eye svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.eye:active { background: rgba(63, 182, 191, .12); }
+.eye.on { color: var(--teal); }
+/* 「ログイン状態を保持する」 */
+.keep { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 14px; font-size: 14px; color: var(--a-sub); letter-spacing: .04em; cursor: pointer; user-select: none; }
+/* drawn to match the fields: white, soft border, rounded; ticked = the button's mint → blue with a white check */
+.keep input {
+  -webkit-appearance: none; appearance: none;
+  width: 14px; height: 14px; margin: 0; flex: none; cursor: pointer;
+  border: 1px solid #DCE7EA; border-radius: 4px; background: rgba(255, 255, 255, .88);
+  display: grid; place-items: center;
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+.keep input::after {
+  content: ''; width: 4px; height: 7px; margin-top: -1px;
+  border: solid #fff; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) scale(0);
+  transition: transform .15s ease;
+}
+/* the gradient covers the border too and never repeats, so no stripe shows at the edges */
+.keep input:checked { background: var(--grad) border-box no-repeat; border-color: transparent; }
+.keep input:checked::after { transform: rotate(45deg) scale(1); }
+.keep input:focus-visible { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(63, 182, 191, .14); }
+
+.glass .btn {
+  margin-top: 8px; padding: 11px 18px; border-radius: 12px; font-size: 16px; font-weight: 700; letter-spacing: .2em;
+  background: var(--grad) no-repeat; background-size: 100% 100%;
+  box-shadow: 0 10px 24px rgba(90, 190, 216, .26); transition: filter .2s, transform .15s, box-shadow .2s;
+}
+.glass .btn:hover { background: var(--grad) no-repeat; background-size: 100% 100%; filter: brightness(1.04); box-shadow: 0 12px 28px rgba(90, 190, 216, .34); }
+.glass .btn:active { transform: scale(.97); box-shadow: 0 4px 12px rgba(90, 190, 216, .3); filter: brightness(1.05); }   /* tap feedback */
+.glass .error { border-radius: 10px; background: rgba(254, 242, 242, .9); font-size: 13px; line-height: 1.6; }
+/* short screens (small phones, landscape): a more compact card so it always fits */
+@media (max-height: 700px) {
+  .glass { padding: 36px 24px; }
+  .glass .card-head { margin-bottom: 16px; font-size: 25px; }
+  .glass .field { margin-bottom: 12px; }
+  .glass .field input { padding-top: 11px; padding-bottom: 11px; }
+  .glass .error { margin-bottom: 10px; padding: 8px 12px; }
+}
+
+@media (max-width: 480px) {
+  .nav-school small { font-size: 10px; }
+  .nav-school b { font-size: 14px; }
+  .nav-mark b { font-size: 20px; }
+  .nav-mark small { font-size: 9px; letter-spacing: .5em; margin-right: -.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow span { animation: none; }
+}
+
+/* ---------- loading: a soft ring over the whole page, shown only if it takes longer than a moment ----------
+   html.booting — opening a page (the page itself stays hidden meanwhile)
+   html.loading — after ログイン is pressed (the page stays, a frosted layer covers it) */
+.boot { display: none; }
+html.booting .boot, html.loading .boot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  position: fixed; inset: 0; z-index: 50;
+  opacity: 0; animation: bootIn .3s ease .3s forwards;          /* fast loads never show it */
+}
+html.loading .boot { background: rgba(245, 248, 248, .78); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.boot span {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(92, 207, 180, 0), #5CCFB4 55%, #6AA9E6);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: bootSpin .9s linear infinite;
+}
+@keyframes bootIn { to { opacity: 1; } }
+@keyframes bootSpin { to { transform: rotate(360deg); } }
+/* while opening a page, the page itself stays hidden (no flash of the login or an empty page) */
+html.booting .nav, html.booting .auth-main, html.booting #loginView, html.booting .dash, html.booting #missingView { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .boot span { animation-duration: 2.4s; } }
+
+/* iPhone: the 👁 button without default padding, icon exactly centred */
+.eye { padding: 0; display: flex; align-items: center; justify-content: center; -webkit-appearance: none; appearance: none; }
+.eye svg { display: block; flex: none; }
